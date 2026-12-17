@@ -9,10 +9,10 @@
     --border-strong: rgba(255, 255, 255, 0.16);
     --text: #f3f3ef;
     --muted: #8d919b;
-    --lime: #c6ff3d;
-    --cyan: #2ee6ff;
+    --accent: #8fdcff;
+    --cyan: #4f9dff;
     --violet: #8b6cff;
-    --grad: linear-gradient(100deg, var(--lime) 0%, var(--cyan) 55%, var(--violet) 100%);
+    --grad: linear-gradient(100deg, var(--accent) 0%, var(--cyan) 55%, var(--violet) 100%);
     --radius: 22px;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --font: 'Inter Tight', system-ui, sans-serif;
@@ -66,7 +66,7 @@ button {
 }
 
 ::selection {
-    background: var(--lime);
+    background: var(--accent);
     color: #000;
 }
 
@@ -130,7 +130,7 @@ em {
     left: 0;
     top: 0;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(198, 255, 61, 0.07), transparent 60%);
+    background: radial-gradient(circle, rgba(143, 220, 255, 0.07), transparent 60%);
     transform: translate(-50%, -50%);
     pointer-events: none;
     opacity: 0;
@@ -181,7 +181,7 @@ body.has-cursor .cursor-glow {
 }
 
 .logo span {
-    color: var(--lime);
+    color: var(--accent);
 }
 
 .nav-links {
@@ -227,7 +227,7 @@ body.has-cursor .cursor-glow {
 }
 
 .nav-cta:hover {
-    background: var(--lime);
+    background: var(--accent);
 }
 
 .nav-cta:hover i {
@@ -292,7 +292,7 @@ main {
 .section-index {
     font-family: var(--mono);
     font-size: 0.85rem;
-    color: var(--lime);
+    color: var(--accent);
     letter-spacing: 0.05em;
 }
 
@@ -332,7 +332,7 @@ main {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(198, 255, 61, 0.09), transparent 45%);
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(143, 220, 255, 0.09), transparent 45%);
     opacity: 0;
     transition: opacity 0.35s;
 }
@@ -359,7 +359,7 @@ main {
 }
 
 .card-label i {
-    color: var(--lime);
+    color: var(--accent);
 }
 
 .tag {
@@ -378,9 +378,9 @@ main {
 }
 
 .tag-live {
-    color: var(--lime);
-    border-color: rgba(198, 255, 61, 0.25);
-    background: rgba(198, 255, 61, 0.06);
+    color: var(--accent);
+    border-color: rgba(143, 220, 255, 0.25);
+    background: rgba(143, 220, 255, 0.06);
 }
 
 .tag-live::before {
@@ -388,7 +388,7 @@ main {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--lime);
+    background: var(--accent);
 }
 
 /* ---------- Buttons ---------- */
@@ -405,13 +405,13 @@ main {
 }
 
 .btn-primary {
-    background: var(--lime);
+    background: var(--accent);
     color: #0a0a0a;
-    box-shadow: 0 0 0 0 rgba(198, 255, 61, 0);
+    box-shadow: 0 0 0 0 rgba(143, 220, 255, 0);
 }
 
 .btn-primary:hover {
-    box-shadow: 0 10px 40px -6px rgba(198, 255, 61, 0.55);
+    box-shadow: 0 10px 40px -6px rgba(143, 220, 255, 0.55);
 }
 
 .btn-ghost {
@@ -455,7 +455,7 @@ main {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--lime);
+    background: var(--accent);
 }
 
 .pulse::after {
@@ -463,7 +463,7 @@ main {
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: var(--lime);
+    background: var(--accent);
     animation: ping 1.8s var(--ease) infinite;
 }
 
@@ -506,7 +506,7 @@ main {
 }
 
 .hero-role em {
-    color: var(--lime);
+    color: var(--accent);
     font-size: 1.15em;
 }
 
@@ -566,7 +566,7 @@ main {
     height: 8px;
     margin-left: -2px;
     border-radius: 4px;
-    background: var(--lime);
+    background: var(--accent);
     animation: scroll 1.8s var(--ease) infinite;
 }
 
@@ -615,7 +615,7 @@ main {
 
 .marquee-track i {
     font-style: normal;
-    color: var(--lime);
+    color: var(--accent);
 }
 
 @keyframes marquee {
@@ -683,7 +683,7 @@ main {
     top: 8px;
     bottom: 8px;
     width: 1px;
-    background: linear-gradient(var(--lime), var(--border) 80%);
+    background: linear-gradient(var(--accent), var(--border) 80%);
 }
 
 .timeline li {
@@ -698,7 +698,7 @@ main {
     height: 11px;
     border-radius: 50%;
     background: var(--bg);
-    border: 2px solid var(--lime);
+    border: 2px solid var(--accent);
 }
 
 .timeline li:last-child .tl-dot {
@@ -813,9 +813,9 @@ main {
     place-items: center;
     border-radius: 16px;
     font-size: 1.4rem;
-    background: rgba(198, 255, 61, 0.1);
-    border: 1px solid rgba(198, 255, 61, 0.25);
-    color: var(--lime);
+    background: rgba(143, 220, 255, 0.1);
+    border: 1px solid rgba(143, 220, 255, 0.25);
+    color: var(--accent);
 }
 
 .card-link h3 {
@@ -835,14 +835,14 @@ main {
 }
 
 .card-link:hover .arrow {
-    color: var(--lime);
+    color: var(--accent);
     transform: translate(3px, -3px);
 }
 
 .bento-quote {
     background:
         radial-gradient(600px circle at 0% 0%, rgba(139, 108, 255, 0.18), transparent 60%),
-        radial-gradient(600px circle at 100% 100%, rgba(198, 255, 61, 0.1), transparent 60%),
+        radial-gradient(600px circle at 100% 100%, rgba(143, 220, 255, 0.1), transparent 60%),
         var(--surface);
     padding: 2.6rem;
 }
@@ -856,7 +856,7 @@ main {
 }
 
 .quote em {
-    color: var(--lime);
+    color: var(--accent);
 }
 
 /* ---------- Tech ---------- */
@@ -901,7 +901,7 @@ main {
     margin-top: 1.1rem;
     padding: 1.6rem 1.8rem;
     background:
-        linear-gradient(100deg, rgba(198, 255, 61, 0.06), rgba(139, 108, 255, 0.07)),
+        linear-gradient(100deg, rgba(143, 220, 255, 0.06), rgba(139, 108, 255, 0.07)),
         var(--surface);
 }
 
@@ -942,7 +942,7 @@ main {
 }
 
 .skill-card:hover .skill-icon {
-    background: var(--lime);
+    background: var(--accent);
     color: #000;
 }
 
@@ -986,9 +986,9 @@ main {
 }
 
 .round-btn:hover:not(:disabled) {
-    background: var(--lime);
+    background: var(--accent);
     color: #000;
-    border-color: var(--lime);
+    border-color: var(--accent);
 }
 
 .round-btn:disabled {
@@ -1059,7 +1059,7 @@ main {
 }
 
 .reel:hover .play {
-    background: var(--lime);
+    background: var(--accent);
     color: #000;
     transform: translate(-50%, -50%) scale(1.1);
 }
@@ -1162,7 +1162,7 @@ main {
     gap: 0.45rem;
     padding: 0.5rem 0.9rem;
     border-radius: 999px;
-    background: var(--lime);
+    background: var(--accent);
     color: #000;
     font-weight: 700;
     font-size: 0.88rem;
@@ -1193,7 +1193,7 @@ main {
     border: 1px solid var(--border);
     overflow: hidden;
     background:
-        radial-gradient(700px circle at 50% 120%, rgba(198, 255, 61, 0.18), transparent 60%),
+        radial-gradient(700px circle at 50% 120%, rgba(143, 220, 255, 0.18), transparent 60%),
         radial-gradient(500px circle at 10% -10%, rgba(139, 108, 255, 0.25), transparent 60%),
         var(--surface);
 }
@@ -1207,7 +1207,7 @@ main {
 }
 
 .contact h2 em {
-    color: var(--lime);
+    color: var(--accent);
 }
 
 .contact-mail {
@@ -1228,8 +1228,8 @@ main {
 }
 
 .contact-mail:hover {
-    color: var(--lime);
-    border-color: var(--lime);
+    color: var(--accent);
+    border-color: var(--accent);
 }
 
 .contact-mail:hover i {
@@ -1335,7 +1335,7 @@ footer {
     bottom: 0;
     width: 100%;
     height: 1px;
-    background: linear-gradient(90deg, var(--lime), var(--border) 40%, transparent);
+    background: linear-gradient(90deg, var(--accent), var(--border) 40%, transparent);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 1.4s var(--ease) 0.25s;
@@ -1586,7 +1586,7 @@ footer {
 }
 
 .job-address i {
-    color: var(--lime);
+    color: var(--accent);
 }
 
 .job-address:hover {
@@ -1647,7 +1647,7 @@ footer {
 }
 
 .tools-quote em {
-    color: var(--lime);
+    color: var(--accent);
     white-space: nowrap;
 }
 
@@ -1659,7 +1659,7 @@ footer {
     margin-top: 2.5rem;
     margin-bottom: 1.1rem;
     background:
-        radial-gradient(600px circle at 100% 0%, rgba(198, 255, 61, 0.1), transparent 60%),
+        radial-gradient(600px circle at 100% 0%, rgba(143, 220, 255, 0.1), transparent 60%),
         radial-gradient(500px circle at 0% 100%, rgba(139, 108, 255, 0.14), transparent 60%),
         var(--surface);
 }
@@ -1672,7 +1672,7 @@ footer {
 }
 
 .production-head h3 em {
-    color: var(--lime);
+    color: var(--accent);
 }
 
 .production-head p {
@@ -1700,14 +1700,14 @@ footer {
 }
 
 .production-steps li:hover {
-    border-color: rgba(198, 255, 61, 0.4);
+    border-color: rgba(143, 220, 255, 0.4);
     transform: translateX(6px);
 }
 
 .production-steps span {
     font-family: var(--mono);
     font-size: 0.78rem;
-    color: var(--lime);
+    color: var(--accent);
 }
 
 .production-steps i {
@@ -1729,9 +1729,9 @@ footer {
     gap: 0.5rem;
     padding: 0.55rem 1rem;
     border-radius: 999px;
-    border: 1px solid rgba(198, 255, 61, 0.25);
-    background: rgba(198, 255, 61, 0.06);
-    color: var(--lime);
+    border: 1px solid rgba(143, 220, 255, 0.25);
+    background: rgba(143, 220, 255, 0.06);
+    color: var(--accent);
     font-weight: 600;
     font-size: 0.9rem;
 }
