@@ -5,180 +5,223 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simón Rinaudo | Portfolio</title>
+    <meta name="description"
+        content="Simón Rinaudo — estudiante de Ingeniería en Sistemas, desarrollador de software y creador de contenido digital.">
+    <meta name="theme-color" content="#07080b">
 
-    <!-- Favicon -->
     <link rel="icon" href="assets/favicon.png" type="image/png">
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
 
-    <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
-    <!-- Styles -->
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <!-- Navigation -->
-    <nav class="navbar glass">
-        <div class="nav-content">
-            <a href="#sobre-mi" class="logo">SR<span>.</span></a>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-orb orb-1" aria-hidden="true"></div>
+    <div class="bg-orb orb-2" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <!-- NAV -->
+    <header class="nav-wrap">
+        <nav class="navbar">
+            <a href="#inicio" class="logo">SR<span>.</span></a>
             <ul class="nav-links">
-                <li><a href="#sobre-mi" class="nav-link active">Sobre Mí</a></li>
+                <li><a href="#sobre-mi" class="nav-link">Sobre mí</a></li>
                 <li><a href="#programacion" class="nav-link">Programación</a></li>
-                <li><a href="#contenido" class="nav-link">Creación de Contenido</a></li>
+                <li><a href="#contenido" class="nav-link">Contenido</a></li>
                 <li><a href="#resultados" class="nav-link">Resultados</a></li>
             </ul>
-            <!-- Mobile Menu Toggle -->
-            <div class="menu-toggle">
-                <i class="fas fa-bars"></i>
-            </div>
-        </div>
-    </nav>
+            <a href="#contacto" class="nav-cta">Contacto <i class="fas fa-arrow-right"></i></a>
+            <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+                <span></span><span></span>
+            </button>
+        </nav>
+    </header>
 
     <main>
-        <!-- SECCIÓN 1: SOBRE MÍ -->
-        <section id="sobre-mi" class="section">
-            <div class="hero reveal">
-                <div class="hero-image-container">
+        <!-- HERO -->
+        <section id="inicio" class="hero">
+            <div class="hero-copy">
+                <div class="status reveal">
+                    <span class="pulse"></span> Villa María, Córdoba · Abierto a proyectos
+                </div>
+                <h1 class="hero-title reveal">
+                    Hola, soy <br>
+                    <span class="grad">Simón Rinaudo</span>
+                </h1>
+                <p class="hero-role reveal">
+                    Desarrollador de software <em>&amp;</em> creador de contenido digital.
+                </p>
+                <p class="hero-description reveal">
+                    Tengo 20 años y estudio Ingeniería en Sistemas. Soy un entusiasta absoluto de la tecnología,
+                    proactivo y con una gran capacidad para aprender rápido y adaptarme a cualquier desafío 🦾.
+                </p>
+                <div class="hero-actions reveal">
+                    <a href="mailto:rinaudosimon@gmail.com" class="btn btn-primary magnetic">
+                        <i class="fas fa-envelope"></i> Escribime
+                    </a>
+                    <a href="https://www.linkedin.com/in/simon-rinaudo-3862b93b0/" target="_blank" rel="noopener"
+                        class="btn btn-ghost magnetic">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                    <a href="https://github.com/divisco" target="_blank" rel="noopener" class="btn btn-ghost magnetic">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal">
+                <div class="photo-frame tilt">
                     <img src="assets/yo.jpeg" alt="Simón Rinaudo" class="profile-img">
                 </div>
-                <div class="hero-text">
-                    <h1 class="gradient-text">Hola, soy Simón Rinaudo</h1>
-                    <p class="hero-description">
-                        Tengo 19 años y soy estudiante de Ingeniería en Sistemas. Soy un desarrollador de software en
-                        proceso,
-                        creador de contenido digital y un entusiasta absoluto de la tecnología. Me destaco por mi
-                        proactividad
-                        y considero que mi mayor habilidad es mi capacidad para aprender cosas nuevas a gran velocidad
-                        y adaptarme a cualquier desafío 🦾.
-                    </p>
-                    <div class="contact-chips">
-                        <a href="mailto:rinaudosimon@gmail.com" class="chip glass-btn">
-                            <i class="fas fa-envelope"></i> rinaudosimon@gmail.com
-                        </a>
-                        <a href="https://www.linkedin.com/in/simon-rinaudo-3862b93b0/" target="_blank"
-                            class="chip glass-btn">
-                            <i class="fab fa-linkedin"></i> LinkedIn
-                        </a>
-                    </div>
-                </div>
             </div>
 
-            <!-- Education and Experience -->
-            <div class="grid-2 reveal">
+            <a href="#sobre-mi" class="scroll-hint" aria-label="Bajar">
+                <span></span>
+            </a>
+        </section>
+
+        <!-- MARQUEE -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>Python</span><i>✦</i><span>TypeScript</span><i>✦</i><span>FastAPI</span><i>✦</i>
+                <span>Astro</span><i>✦</i><span>Supabase</span><i>✦</i><span>n8n</span><i>✦</i>
+                <span>Edición de video</span><i>✦</i><span>Meta Ads</span><i>✦</i><span>Diseño gráfico</span><i>✦</i>
+                <span>Python</span><i>✦</i><span>TypeScript</span><i>✦</i><span>FastAPI</span><i>✦</i>
+                <span>Astro</span><i>✦</i><span>Supabase</span><i>✦</i><span>n8n</span><i>✦</i>
+                <span>Edición de video</span><i>✦</i><span>Meta Ads</span><i>✦</i><span>Diseño gráfico</span><i>✦</i>
+            </div>
+        </div>
+
+        <!-- 01 SOBRE MÍ -->
+        <section id="sobre-mi" class="section">
+            <div class="section-head reveal">
+                <span class="section-index">01</span>
+                <h2 class="section-title">Sobre <em>mí</em></h2>
+            </div>
+
+            <div class="bento">
+                <div class="bento-left">
                 <!-- Educación -->
-                <div class="timeline-container glass-card">
-                    <h2 class="section-subtitle"><i class="fas fa-graduation-cap"></i> Educación</h2>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-content">
-                                <h3>Ingeniería en Sistemas</h3>
-                                <p class="institution">UTN - Universidad Tecnológica Nacional (Villa María, Córdoba)</p>
-                                <span class="date">Actualmente cursando el 2do año</span>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-content">
-                                <h3>Secundaria</h3>
-                                <p class="institution">Escuela La Santísima Trinidad</p>
-                                <span class="date">Finalizado en 2024</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <article class="card bento-edu reveal reveal-left">
+                    <div class="card-label"><i class="fas fa-graduation-cap"></i> Educación</div>
+                    <ol class="timeline">
+                        <li>
+                            <span class="tl-dot"></span>
+                            <h3>Ingeniería en Sistemas</h3>
+                            <p>UTN — Universidad Tecnológica Nacional (Villa María, Córdoba)</p>
+                            <span class="tag tag-live">Cursando 3.er año</span>
+                        </li>
+                        <li>
+                            <span class="tl-dot"></span>
+                            <h3>Secundaria</h3>
+                            <p>Escuela La Santísima Trinidad</p>
+                            <span class="tag">Finalizado en 2024</span>
+                        </li>
+                    </ol>
+                </article>
 
-                <!-- Experiencia -->
-                <div class="experience-container glass-card" id="tesis-card">
-                    <h2 class="section-subtitle"><i class="fas fa-briefcase"></i> Experiencia Laboral</h2>
-                    <div class="job">
-                        <div class="job-header">
-                            <div class="job-title-company">
-                                <h3>Tesis Informática S.R.L.</h3>
-                                <div class="tesis-colors">
-                                    <span class="color-dot red"></span>
-                                    <span class="color-dot yellow"></span>
-                                    <span class="color-dot blue"></span>
-                                    <span class="color-dot white"></span>
-                                </div>
-                            </div>
-                            <span class="date">Febrero 2025 - Actualidad</span>
-                        </div>
-                        <p class="job-description">
-                            Trabajo de tecnico en el armado de equipos y gestiono las redes sociales.
-                            También realizo mantenimiento de la web para asegurar el correcto funcionamiento.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="cta-container reveal">
+                <!-- Certificados -->
                 <a href="https://drive.google.com/file/d/15YHTIG5JTomX-f_WTMChNmGgPvpynKps/view?usp=sharing"
-                    target="_blank" class="glow-on-hover btn-primary">
-                    <i class="fas fa-certificate"></i> Ver Certificados y Cursos
+                    target="_blank" rel="noopener" class="card bento-cert card-link reveal reveal-left">
+                    <div class="cert-icon"><i class="fas fa-certificate"></i></div>
+                    <h3>Certificados y cursos</h3>
+                    <i class="fas fa-arrow-up-right-from-square arrow"></i>
                 </a>
+                </div>
+
+                <div class="bento-right">
+                <!-- Experiencia -->
+                <article class="card bento-job reveal reveal-right" id="tesis-card">
+                    <div class="card-label"><i class="fas fa-briefcase"></i> Experiencia laboral</div>
+                    <div class="job-top">
+                        <h3>Tesis Informática S.R.L.</h3>
+                        <div class="tesis-colors">
+                            <span class="red"></span><span class="yellow"></span><span class="blue"></span><span
+                                class="white"></span>
+                        </div>
+                    </div>
+                    <span class="tag tag-live">Febrero 2025 — Actualidad</span>
+                    <a class="job-address" href="https://www.google.com/maps/search/?api=1&amp;query=Tesis+Inform%C3%A1tica+San+Mart%C3%ADn+359+Villa+Mar%C3%ADa+C%C3%B3rdoba" target="_blank" rel="noopener">
+                        <i class="fas fa-location-dot"></i> San Martín 359, Villa María, Córdoba
+                    </a>
+                    <p class="job-description">
+                        Trabajo como técnico en el armado de equipos y gestiono las redes sociales.
+                        También realizo el mantenimiento de la web para asegurar su correcto funcionamiento.
+                    </p>
+                    <ul class="job-pills">
+                        <li><i class="fas fa-microchip"></i> Armado de PCs</li>
+                        <li><i class="fas fa-hashtag"></i> Redes sociales</li>
+                        <li><i class="fas fa-globe"></i> Mantenimiento web</li>
+                    </ul>
+                </article>
+
+
+                <!-- Experiencia: Cultura Deportiva -->
+                <article class="card bento-job reveal reveal-right" id="cultura-card">
+                    <div class="card-label"><i class="fas fa-briefcase"></i> Experiencia laboral</div>
+                    <div class="job-top">
+                        <h3>Cultura Deportiva</h3>
+                        <div class="tesis-colors cd-colors">
+                            <span class="cd-white"></span><span class="cd-yellow"></span><span
+                                class="cd-black"></span>
+                        </div>
+                    </div>
+                    <span class="tag tag-live">Octubre 2026 — Actualidad</span>
+                    <a class="job-address" href="https://www.google.com/maps/search/?api=1&amp;query=Cultura+Deportiva+Jujuy+402+Villa+Mar%C3%ADa+C%C3%B3rdoba" target="_blank" rel="noopener">
+                        <i class="fas fa-location-dot"></i> Jujuy 402, Villa María, Córdoba
+                    </a>
+                    <p class="job-description">
+                        Gestiono las redes sociales de la marca: planifico y creo el contenido, edito los videos
+                        y publico las piezas para hacer crecer su comunidad.
+                    </p>
+                    <ul class="job-pills">
+                        <li><i class="fas fa-hashtag"></i> Redes sociales</li>
+                        <li><i class="fas fa-video"></i> Edición de video</li>
+                        <li><i class="fas fa-pen-nib"></i> Contenido</li>
+                    </ul>
+                </article>
+                </div>
+
             </div>
         </section>
 
-        <!-- SECCIÓN 2: PROGRAMACIÓN -->
+        <!-- 02 PROGRAMACIÓN -->
         <section id="programacion" class="section">
-            <h2 class="section-title reveal">Programación <span class="accent">_</span></h2>
+            <div class="section-head reveal">
+                <span class="section-index">02</span>
+                <h2 class="section-title">Progra<em>mación</em></h2>
+            </div>
             <p class="section-description reveal">
-                Especializado en el desarrollo de aplicaciones web de alto rendimiento, sistemas RAG,
-                integración de APIs y automatización inteligente de procesos corporativos.
+                Desarrollo aplicaciones web de alto rendimiento, sistemas RAG, integración de APIs y
+                automatización inteligente de procesos corporativos.
             </p>
 
-            <div class="tech-stack grid reveal">
-                <!-- Python -->
-                <div class="tech-card glass-card">
-                    <i class="devicon-python-plain colored"></i>
-                    <span>Python</span>
+            <div class="tech-grid reveal stagger">
+                <div class="tech-card card"><i class="devicon-python-plain colored"></i><span>Python</span></div>
+                <div class="tech-card card"><i class="devicon-typescript-plain colored"></i><span>TypeScript</span>
                 </div>
-                <!-- TypeScript -->
-                <div class="tech-card glass-card">
-                    <i class="devicon-typescript-plain colored"></i>
-                    <span>TypeScript</span>
-                </div>
-                <!-- FastAPI -->
-                <div class="tech-card glass-card">
-                    <i class="devicon-fastapi-plain colored"></i>
-                    <span>FastAPI</span>
-                </div>
-                <!-- HTML5 -->
-                <div class="tech-card glass-card">
-                    <i class="devicon-html5-plain colored"></i>
-                    <span>HTML5</span>
-                </div>
-                <!-- CSS3 -->
-                <div class="tech-card glass-card">
-                    <i class="devicon-css3-plain colored"></i>
-                    <span>CSS3</span>
-                </div>
-                <!-- Astro (Use custom icon since Devicon doesn't have it natively sometimes or use text) -->
-                <div class="tech-card glass-card">
-                    <svg viewBox="0 0 256 329" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid"
-                        width="40" height="40">
+                <div class="tech-card card"><i class="devicon-fastapi-plain colored"></i><span>FastAPI</span></div>
+                <div class="tech-card card"><i class="devicon-html5-plain colored"></i><span>HTML5</span></div>
+                <div class="tech-card card"><i class="devicon-css3-plain colored"></i><span>CSS3</span></div>
+                <div class="tech-card card">
+                    <svg viewBox="0 0 256 329" xmlns="http://www.w3.org/2000/svg" width="40" height="40">
                         <path
                             d="M110.165 3.328a24.896 24.896 0 0 1 35.671 0l94.863 103.52c9.204 10.046 5.8 26.248-6.173 30.64l-93.743 34.407a51.879 51.879 0 0 0-32.784 35.122l-12.016 41.516c-17.587 31.841-52.012 30.342-65.032.257L1.139 179.375C-6.52 161.597 8.019 140.916 27.513 141.27l90.697 1.636a49.199 49.199 0 0 0 32.748-15.004l8.36-8.91C164.843 113.111 161.802 104 153 104H96.349c-11.455 0-21.32-7.85-23.826-19.011l-3.23-14.39C66.115 56.417 80.99 42.112 95.821 42l15.548-.117a15.228 15.228 0 0 0 11.082-26.046L110.165 3.328Z"
                             fill="#FF5D01" />
                     </svg>
                     <span>Astro</span>
                 </div>
-                <!-- Supabase -->
-                <div class="tech-card glass-card">
-                    <i class="devicon-supabase-plain colored"></i>
-                    <span>Supabase</span>
-                </div>
-                <!-- n8n -->
-                <div class="tech-card glass-card">
-                    <!-- n8n custom svg -->
+                <div class="tech-card card"><i class="devicon-supabase-plain colored"></i><span>Supabase</span></div>
+                <div class="tech-card card">
                     <svg viewBox="0 0 117 117" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
                         <path
                             d="M47.886 64.9c-2.88 0-5.875 1.042-8.038 3.013l-19.143 17.542a10.966 10.966 0 1 1-14.801-16.142l19.142-17.543c4.102-3.759 5.845-9.613 4.545-15.253a16.88 16.88 0 0 0-14.316-12.822 17.07 17.07 0 0 0-16.32 8.051 10.966 10.966 0 1 1-18.91-11.089 38.971 38.971 0 0 1 37.311-18.428 38.563 38.563 0 0 1 32.723 29.351 38.751 38.751 0 0 1-10.42 34.806l-19.18 17.576a1.272 1.272 0 1 0 1.714 1.87l19.144-17.544c4.102-3.758 5.845-9.612 4.545-15.253A16.88 16.88 0 0 0 31.567 40.2a17.07 17.07 0 0 0-16.319 8.05 1.273 1.273 0 1 0 2.195 1.288 14.512 14.512 0 0 1 13.883-6.848c6.641.87 11.907 6.038 12.181 12.68.256 6.22-3.14 12.028-8.818 15.23l19.18-17.575a20.088 20.088 0 0 1 13.437-5.15z"
@@ -191,199 +234,179 @@
                 </div>
             </div>
 
-            <div class="cta-container reveal">
-                <a href="https://github.com/divisco" target="_blank" class="glow-on-hover btn-primary">
-                    <i class="fab fa-github"></i> Explorar mis repositorios y proyectos en GitHub
-                </a>
+            <div class="card tools-card reveal">
+                <div class="tools-left">
+                    <div class="card-label"><i class="fas fa-laptop-code"></i> Con qué programo</div>
+                    <ul class="tools-list">
+                        <li><i class="devicon-vscode-plain colored"></i> VS Code</li>
+                        <li><i class="fas fa-terminal tool-claude"></i> Claude Code</li>
+                        <li><i class="fas fa-wand-magic-sparkles tool-ag"></i> Antigravity</li>
+                    </ul>
+                </div>
+                <p class="tools-quote">“Sin importar el método, <em>consigo el resultado.</em>”</p>
             </div>
+
+            <a href="https://github.com/divisco" target="_blank" rel="noopener" class="card cta-banner reveal">
+                <div class="cta-banner-icon"><i class="fab fa-github"></i></div>
+                <div class="cta-banner-text">
+                    <h3>Explorá mis repositorios y proyectos</h3>
+                    <p>github.com/divisco</p>
+                </div>
+                <span class="btn btn-primary">Ver GitHub <i class="fas fa-arrow-right"></i></span>
+            </a>
         </section>
 
-        <!-- SECCIÓN 3: CREACIÓN DE CONTENIDO -->
+        <!-- 03 CONTENIDO -->
         <section id="contenido" class="section">
-            <h2 class="section-title reveal">Creación de Contenido <span class="accent">_</span></h2>
+            <div class="section-head reveal">
+                <span class="section-index">03</span>
+                <h2 class="section-title">Creación de <em>contenido</em></h2>
+            </div>
 
-            <div class="skills-grid reveal">
-                <div class="skill-card glass-card">
+            <div class="card production reveal">
+                <div class="production-head">
+                    <div class="card-label"><i class="fas fa-clapperboard"></i> Videos todo en uno</div>
+                    <h3>Creo el guion, grabo y edito: <em>todo en uno.</em></h3>
+                    <p>Me encargo del video de punta a punta, con todo lo que hace que la gente se quede mirando.</p>
+                </div>
+                <ol class="production-steps">
+                    <li><span>01</span><i class="fas fa-pen-to-square"></i> Guion</li>
+                    <li><span>02</span><i class="fas fa-video"></i> Grabación</li>
+                    <li><span>03</span><i class="fas fa-scissors"></i> Edición</li>
+                </ol>
+                <ul class="production-tags">
+                    <li><i class="fas fa-bolt"></i> Hooks efectivos</li>
+                    <li><i class="fas fa-wand-magic-sparkles"></i> Animaciones</li>
+                    <li><i class="fas fa-closed-captioning"></i> Subtítulos</li>
+                    <li><i class="fas fa-scissors"></i> Cortes dinámicos</li>
+                </ul>
+            </div>
+
+            <div class="skills-grid">
+                <article class="card skill-card reveal reveal-zoom">
                     <div class="skill-icon"><i class="fas fa-video"></i></div>
-                    <h3>Edición de Video Profesional</h3>
+                    <h3>Edición de video profesional</h3>
                     <p>Montaje, colorimetría y retención de audiencia utilizando CapCut Pro.</p>
-                </div>
-                <div class="skill-card glass-card">
+                </article>
+                <article class="card skill-card reveal reveal-zoom">
                     <div class="skill-icon"><i class="fas fa-paint-brush"></i></div>
-                    <h3>Diseño Gráfico Publicitario</h3>
-                    <p>Creación de identidades visuales e imágenes promocionales de alto impacto visual con Canva.</p>
-                </div>
-                <div class="skill-card glass-card">
+                    <h3>Diseño gráfico publicitario</h3>
+                    <p>Identidades visuales e imágenes promocionales de alto impacto visual con Canva.</p>
+                </article>
+                <article class="card skill-card reveal reveal-zoom">
                     <div class="skill-icon"><i class="fas fa-chart-line"></i></div>
-                    <h3>Growth Marketing</h3>
+                    <h3>Growth marketing</h3>
                     <p>Creación y gestión de campañas de conversión mediante Meta Ads.</p>
-                </div>
+                </article>
             </div>
 
-            <div class="portfolio-section reveal">
-                <h3 class="subsection-title">Portafolio de Videos (Reels)</h3>
-                <div class="carousel">
-                    <button class="carousel-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
-                    <div class="carousel-track-container">
-                        <div class="carousel-track">
-                            <div class="video-slide">
-                                <div class="video-wrapper glass-container">
-                                    <iframe src="https://youtube.com/embed/LRz04PDEefI" title="YouTube video player"
-                                        frameborder="0"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                        allowfullscreen></iframe>
-                                </div>
-                            </div>
-                            <div class="video-slide">
-                                <div class="video-wrapper glass-container">
-                                    <iframe src="https://youtube.com/embed/BNkGLr79cmQ" title="YouTube video player"
-                                        frameborder="0"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                        allowfullscreen></iframe>
-                                </div>
-                            </div>
-                            <div class="video-slide">
-                                <div class="video-wrapper glass-container">
-                                    <iframe src="https://youtube.com/embed/m09r0PCJhp4" title="YouTube video player"
-                                        frameborder="0"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                        allowfullscreen></iframe>
-                                </div>
-                            </div>
-                            <div class="video-slide">
-                                <div class="video-wrapper glass-container">
-                                    <iframe src="https://youtube.com/embed/6m1vvXCdVdQ" title="YouTube video player"
-                                        frameborder="0"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                        allowfullscreen></iframe>
-                                </div>
-                            </div>
-                            <div class="video-slide">
-                                <div class="video-wrapper glass-container">
-                                    <iframe src="https://www.youtube.com/embed/6TMikpFJLzA" title="YouTube video player"
-                                        frameborder="0"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                        allowfullscreen></iframe>
-                                </div>
-                            </div>
-                            <div class="video-slide">
-                                <div class="video-wrapper glass-container">
-                                    <iframe src="https://youtube.com/embed/oPyX_2Uh510" title="YouTube video player"
-                                        frameborder="0"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                        allowfullscreen></iframe>
-                                </div>
-                            </div>
-                            <div class="video-slide">
-                                <div class="video-wrapper glass-container">
-                                    <iframe src="https://www.youtube.com/embed/xbvm-__xKXA" title="YouTube video player"
-                                        frameborder="0"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                        allowfullscreen></iframe>
-                                </div>
-                            </div>
-                            <div class="video-slide">
-                                <div class="video-wrapper glass-container">
-                                    <iframe src="https://www.youtube.com/embed/vzKM7nIfFjc" title="YouTube video player"
-                                        frameborder="0"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                        allowfullscreen></iframe>
-                                </div>
-                            </div>
-                        </div>
+            <div class="reels reveal reveal-right">
+                <div class="reels-head">
+                    <h3>Portafolio de Reels</h3>
+                    <div class="reels-nav">
+                        <button class="round-btn prev-btn" aria-label="Anterior"><i
+                                class="fas fa-arrow-left"></i></button>
+                        <button class="round-btn next-btn" aria-label="Siguiente"><i
+                                class="fas fa-arrow-right"></i></button>
                     </div>
-                    <button class="carousel-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="reels-track">
+                    <button class="reel" data-id="LRz04PDEefI" aria-label="Reproducir reel 1"></button>
+                    <button class="reel" data-id="BNkGLr79cmQ" aria-label="Reproducir reel 2"></button>
+                    <button class="reel" data-id="m09r0PCJhp4" aria-label="Reproducir reel 3"></button>
+                    <button class="reel" data-id="6m1vvXCdVdQ" aria-label="Reproducir reel 4"></button>
+                    <button class="reel" data-id="6TMikpFJLzA" aria-label="Reproducir reel 5"></button>
+                    <button class="reel" data-id="oPyX_2Uh510" aria-label="Reproducir reel 6"></button>
+                    <button class="reel" data-id="xbvm-__xKXA" aria-label="Reproducir reel 7"></button>
+                    <button class="reel" data-id="vzKM7nIfFjc" aria-label="Reproducir reel 8"></button>
                 </div>
             </div>
 
-            <div class="cta-container reveal">
-                <a href="https://drive.google.com/drive/folders/1QGewZM5rSMBNqXQqMK_eegWds5r6uvTr?usp=sharing"
-                    target="_blank" class="glow-on-hover btn-primary">
-                    <i class="fas fa-folder-open"></i> Ver carpeta completa de proyectos audiovisuales
-                </a>
-            </div>
+            <a href="https://drive.google.com/drive/folders/1QGewZM5rSMBNqXQqMK_eegWds5r6uvTr?usp=sharing"
+                target="_blank" rel="noopener" class="card cta-banner reveal">
+                <div class="cta-banner-icon"><i class="fas fa-folder-open"></i></div>
+                <div class="cta-banner-text">
+                    <h3>Carpeta completa de proyectos audiovisuales</h3>
+                    <p>Videos, diseños y piezas publicitarias</p>
+                </div>
+                <span class="btn btn-primary">Abrir carpeta <i class="fas fa-arrow-right"></i></span>
+            </a>
         </section>
 
-        <!-- SECCIÓN 4: RESULTADOS -->
+        <!-- 04 RESULTADOS -->
         <section id="resultados" class="section">
-            <h2 class="section-title reveal">Resultados <span class="accent">_</span></h2>
+            <div class="section-head reveal">
+                <span class="section-index">04</span>
+                <h2 class="section-title">Resul<em>tados</em></h2>
+            </div>
             <p class="section-description reveal">
-                Impacto medible y alcance masivo. Métricas reales de videos en formato vertical (Reels) que han superado
-                las 50.000 y 80.000 reproducciones de forma 100% orgánica, gracias a estrategias de retención de
-                audiencia, ganchos visuales potentes y edición dinámica.
+                Impacto medible y alcance masivo. Reels que superaron las 50.000 y 80.000 reproducciones de forma
+                100% orgánica, gracias a estrategias de retención, ganchos visuales potentes y edición dinámica.
             </p>
 
-            <!-- Resumen de Métricas Clave -->
-            <div class="metrics-summary-grid reveal">
-                <div class="metric-card glass-card">
-                    <div class="metric-icon"><i class="fas fa-fire"></i></div>
-                    <div class="metric-number">+138K</div>
-                    <div class="metric-label">Vistas Combinadas</div>
+            <div class="metrics reveal stagger">
+                <div class="metric">
+                    <div class="metric-number" data-count="138" data-prefix="+" data-suffix="K">+138K</div>
+                    <div class="metric-label">Vistas combinadas</div>
                 </div>
-                <div class="metric-card glass-card">
-                    <div class="metric-icon"><i class="fas fa-chart-line"></i></div>
-                    <div class="metric-number">87.1K</div>
-                    <div class="metric-label">Pico Máximo en un Reel</div>
+                <div class="metric">
+                    <div class="metric-number" data-count="87.1" data-suffix="K" data-decimals="1">87.1K</div>
+                    <div class="metric-label">Pico máximo en un Reel</div>
                 </div>
-                <div class="metric-card glass-card">
-                    <div class="metric-icon"><i class="fas fa-users"></i></div>
-                    <div class="metric-number">100%</div>
-                    <div class="metric-label">Alcance Orgánico</div>
+                <div class="metric">
+                    <div class="metric-number" data-count="100" data-suffix="%">100%</div>
+                    <div class="metric-label">Alcance orgánico</div>
                 </div>
-                <div class="metric-card glass-card">
-                    <div class="metric-icon"><i class="fas fa-bolt"></i></div>
-                    <div class="metric-number">&gt;85%</div>
-                    <div class="metric-label">Retención en Ganchos Clave</div>
+                <div class="metric">
+                    <div class="metric-number" data-count="85" data-prefix="&gt;" data-suffix="%">&gt;85%</div>
+                    <div class="metric-label">Retención en ganchos clave</div>
                 </div>
             </div>
 
-            <!-- Grid de Casos de Éxito / Imágenes -->
-            <div class="results-grid reveal">
-                <!-- Caso 1: 87.1K Visitas -->
-                <div class="result-card glass-card">
-                    <div class="result-badge-top">
-                        <span class="badge-pill highlight"><i class="fas fa-fire"></i> 87,1 mil visitas</span>
-                        <span class="badge-tag">Tesis Informática</span>
-                    </div>
-                    <div class="result-image-container">
+            <div class="results-grid">
+                <article class="card result-card reveal reveal-zoom">
+                    <div class="result-media">
                         <img src="assets/results2.jpg"
-                            alt="Visualizaciones de Reel de 80 mil visitas - AMD Ryzen en Tesis Informática"
-                            class="result-image" loading="lazy">
-                        <div class="result-overlay">
-                            <i class="fas fa-play"></i> 87.1K Views
-                        </div>
+                            alt="Reel de 87 mil visitas — notebook AMD Ryzen en Tesis Informática" loading="lazy">
+                        <span class="result-views"><i class="fas fa-fire"></i> 87,1 mil visitas</span>
                     </div>
                     <div class="result-body">
-                        <h3 class="result-title">Reel de Notebook base</h3>
+                        <span class="tag">Tesis Informática</span>
+                        <h3>Reel de notebook base</h3>
                     </div>
-                </div>
-
-                <!-- Caso 2: 51.7K Visitas -->
-                <div class="result-card glass-card">
-                    <div class="result-badge-top">
-                        <span class="badge-pill"><i class="fas fa-eye"></i> 51,7 mil visitas</span>
-                        <span class="badge-tag">Gaming & Review</span>
-                    </div>
-                    <div class="result-image-container">
-                        <img src="assets/results1.jpg"
-                            alt="Visualizaciones de Reel de 50 mil visitas - Lenovo Legion RTX" class="result-image"
+                </article>
+                <article class="card result-card reveal reveal-zoom">
+                    <div class="result-media">
+                        <img src="assets/results1.jpg" alt="Reel de 51 mil visitas — Lenovo Legion RTX"
                             loading="lazy">
-                        <div class="result-overlay">
-                            <i class="fas fa-play"></i> 51.7K Views
-                        </div>
+                        <span class="result-views"><i class="fas fa-eye"></i> 51,7 mil visitas</span>
                     </div>
                     <div class="result-body">
-                        <h3 class="result-title">Reel de Lenovo legion gaming</h3>
+                        <span class="tag">Gaming &amp; Review</span>
+                        <h3>Reel de Lenovo Legion gaming</h3>
                     </div>
-                </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contacto" class="contact reveal reveal-zoom">
+            <span class="section-index">05 — Contacto</span>
+            <h2>¿Hacemos algo <em>juntos</em>?</h2>
+            <a href="mailto:rinaudosimon@gmail.com" class="contact-mail">rinaudosimon@gmail.com <i
+                    class="fas fa-arrow-right"></i></a>
+            <div class="contact-socials">
+                <a href="https://www.linkedin.com/in/simon-rinaudo-3862b93b0/" target="_blank" rel="noopener"
+                    aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/divisco" target="_blank" rel="noopener" aria-label="GitHub"><i
+                        class="fab fa-github"></i></a>
+                <a href="mailto:rinaudosimon@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
             </div>
         </section>
     </main>
 
     <footer>
-        <div class="footer-content">
-            <p>&copy; 2026 Simón Rinaudo.</p>
-        </div>
+        <p>&copy; 2026 Simón Rinaudo</p>
     </footer>
 
     <script src="script.js"></script>

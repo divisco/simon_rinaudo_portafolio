@@ -1,150 +1,156 @@
 console.log("Hecho por Simón Rinaudo ^_____^");
-// --- NAVEGACIÓN Y MENÚ MÓVIL ---
+
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+// --- NAV ---
+const navbar = document.querySelector('.navbar');
 const menuToggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
-const navbar = document.querySelector('.navbar');
 
-// Toggle menú móvil
-menuToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    const icon = menuToggle.querySelector('i');
-    if (navLinks.classList.contains('active')) {
-        icon.classList.remove('fa-bars');
-        icon.classList.add('fa-times');
-    } else {
-        icon.classList.remove('fa-times');
-        icon.classList.add('fa-bars');
-    }
-});
-
-// Cerrar menú al hacer click en un enlace
-document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
-    navLinks.classList.remove('active');
-    const icon = menuToggle.querySelector('i');
-    icon.classList.remove('fa-times');
-    icon.classList.add('fa-bars');
-}));
-
-// Efecto sticky navbar shadow
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
-});
-
-// --- ANIMACIONES ON SCROLL (REVEAL) ---
-const revealElements = document.querySelectorAll('.reveal');
-
-const revealOptions = {
-    threshold: 0.15,
-    rootMargin: "0px 0px -50px 0px"
+const setMenu = (open) => {
+    navLinks.classList.toggle('open', open);
+    menuToggle.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
 };
 
-const revealOnScroll = new IntersectionObserver(function (entries, observer) {
-    entries.forEach(entry => {
-        if (!entry.isIntersecting) {
-            return;
-        } else {
-            entry.target.classList.add('active');
-            observer.unobserve(entry.target); // Dejar de observar una vez que se muestra
-        }
-    });
-}, revealOptions);
+menuToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+document.querySelectorAll('.nav-link, .logo').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
-revealElements.forEach(el => {
-    revealOnScroll.observe(el);
-});
+const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 30);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
-// Activar animaciones de hero inmediatamente
-setTimeout(() => {
-    const heroElements = document.querySelectorAll('#sobre-mi .reveal');
-    heroElements.forEach(el => el.classList.add('active'));
-}, 100);
-
-// --- ACTIVE LINK HIGHLIGHTING ---
-const sections = document.querySelectorAll('section');
+// --- ACTIVE LINK ---
 const navItems = document.querySelectorAll('.nav-link');
-
-window.addEventListener('scroll', () => {
-    let current = '';
-
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (pageYOffset >= (sectionTop - 200)) {
-            current = section.getAttribute('id');
-        }
+const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navItems.forEach((item) => {
+            item.classList.toggle('active', item.getAttribute('href') === `#${entry.target.id}`);
+        });
     });
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section[id]').forEach((s) => sectionObserver.observe(s));
 
-    navItems.forEach(item => {
-        item.classList.remove('active');
-        if (item.getAttribute('href').includes(current)) {
-            item.classList.add('active');
-        }
+// --- REVEAL (con escalonado entre hermanos) ---
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        el.classList.add('in');
+        obs.unobserve(el);
+        // Quitar el retardo para que los hover respondan al instante
+        setTimeout(() => el.style.removeProperty('--d'), 1400);
     });
+}, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+// Índice de cascada para los hijos de grillas
+document.querySelectorAll('.stagger').forEach((grid) => {
+    [...grid.children].forEach((child, i) => child.style.setProperty('--i', i));
 });
 
-// --- HOVER EFECTO DINÁMICO EN TARJETAS (OPCIONAL 3D) ---
-const cards = document.querySelectorAll('.glass-card');
-
-cards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        // Efecto de brillo que sigue el cursor
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-    });
+revealEls.forEach((el) => {
+    const siblings = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
+    el.style.setProperty('--d', `${Math.min(siblings.indexOf(el), 5) * 0.08}s`);
+    revealObserver.observe(el);
 });
 
-// --- CARRUSEL DE VIDEOS ---
-const track = document.querySelector('.carousel-track');
+// --- CONTADORES ---
+const counterObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        obs.unobserve(entry.target);
+        const el = entry.target;
+        const target = parseFloat(el.dataset.count);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const prefix = el.dataset.prefix || '';
+        const suffix = el.dataset.suffix || '';
+        const duration = 1600;
+        const start = performance.now();
+        const tick = (now) => {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 4);
+            el.textContent = `${prefix}${(target * eased).toFixed(decimals)}${suffix}`;
+            if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+    });
+}, { threshold: 0.6 });
+document.querySelectorAll('[data-count]').forEach((el) => counterObserver.observe(el));
+
+// --- EFECTOS DE PUNTERO (solo escritorio) ---
+if (finePointer) {
+    const glow = document.querySelector('.cursor-glow');
+    window.addEventListener('pointermove', (e) => {
+        document.body.classList.add('has-cursor');
+        glow.style.left = `${e.clientX}px`;
+        glow.style.top = `${e.clientY}px`;
+    }, { passive: true });
+
+    // Brillo que sigue el cursor en las tarjetas
+    document.querySelectorAll('.card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+            card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+    });
+
+    // Inclinación 3D de la foto
+    const tilt = document.querySelector('.tilt');
+    if (tilt) {
+        tilt.addEventListener('pointermove', (e) => {
+            const r = tilt.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            tilt.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+        });
+        tilt.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
+    }
+
+    // Botones magnéticos
+    document.querySelectorAll('.magnetic').forEach((btn) => {
+        btn.addEventListener('pointermove', (e) => {
+            const r = btn.getBoundingClientRect();
+            const x = e.clientX - r.left - r.width / 2;
+            const y = e.clientY - r.top - r.height / 2;
+            btn.style.transform = `translate(${x * 0.18}px, ${y * 0.3}px)`;
+        });
+        btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+    });
+}
+
+// --- REELS: miniatura liviana, el video carga recién al hacer click ---
+const track = document.querySelector('.reels-track');
 const prevBtn = document.querySelector('.prev-btn');
 const nextBtn = document.querySelector('.next-btn');
 
-if (track && prevBtn && nextBtn) {
-    let currentIndex = 0;
+document.querySelectorAll('.reel').forEach((reel) => {
+    const id = reel.dataset.id;
+    reel.style.backgroundImage = `url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`;
+    reel.innerHTML = '<span class="play"><i class="fas fa-play"></i></span>';
+    reel.addEventListener('click', () => {
+        if (reel.classList.contains('playing')) return;
+        reel.classList.add('playing');
+        reel.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" title="Reel de Simón Rinaudo"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    });
+});
 
-    // Función para actualizar la posición
-    const updateCarousel = () => {
-        const slides = track.querySelectorAll('.video-slide');
-        if (!slides.length) return;
-
-        const slideWidth = slides[0].getBoundingClientRect().width;
-        const gap = parseFloat(window.getComputedStyle(track).gap) || 0;
-        const moveAmount = slideWidth + gap;
-
-        track.style.transform = `translateX(-${currentIndex * moveAmount}px)`;
+if (track) {
+    const step = () => {
+        const first = track.querySelector('.reel');
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        return first ? first.getBoundingClientRect().width + gap : track.clientWidth;
     };
-
-    nextBtn.addEventListener('click', () => {
-        const slides = track.querySelectorAll('.video-slide');
-        const containerWidth = document.querySelector('.carousel-track-container').getBoundingClientRect().width;
-        const slideWidth = slides[0].getBoundingClientRect().width;
-        const gap = parseFloat(window.getComputedStyle(track).gap) || 0;
-        const itemWidth = slideWidth + gap;
-
-        // Calcular cuántos elementos caben en el contenedor visible
-        // Math.floor o Math.max(1, Math.floor)
-        const visibleElements = Math.max(1, Math.floor((containerWidth + gap) / itemWidth));
-
-        if (currentIndex < slides.length - visibleElements) {
-            currentIndex++;
-            updateCarousel();
-        }
-    });
-
-    prevBtn.addEventListener('click', () => {
-        if (currentIndex > 0) {
-            currentIndex--;
-            updateCarousel();
-        }
-    });
-
-    // Recalcular al cambiar de tamaño de ventana para evitar desalineación
-    window.addEventListener('resize', updateCarousel);
+    const updateButtons = () => {
+        prevBtn.disabled = track.scrollLeft <= 4;
+        nextBtn.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    };
+    prevBtn.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    nextBtn.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('scroll', updateButtons, { passive: true });
+    window.addEventListener('resize', updateButtons);
+    updateButtons();
 }
